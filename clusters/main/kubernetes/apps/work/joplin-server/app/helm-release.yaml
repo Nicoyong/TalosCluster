@@ -10,7 +10,7 @@ spec:
   chart:
     spec:
       chart: joplin-server
-      version: 24.0.0
+      version: 23.1.6
       sourceRef:
         kind: HelmRepository
         name: truecharts
@@ -74,18 +74,15 @@ spec:
 
     # 🧠 DATABASE = ALIGNÉ NEXTCLOUD  
     
-    dependencies:
-      postgresql:
-        enabled: true
-        mode: operator
-        operator:
-          mode: recovery
-          pgVersion: 16
-
+    cnpg:
+      main:
+        cluster:
+          singleNode: true
+        mode: recovery #standalone recovery
+    
         backups:
           enabled: true
           credentials: minio
-
         recovery:
           method: object_store
           credentials: minio
