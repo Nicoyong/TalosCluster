@@ -9,7 +9,7 @@ spec:
   chart:
     spec:
       chart: lldap
-      version: 10.1.4
+      version: 11.0.0
       sourceRef:
         kind: HelmRepository
         name: truecharts
@@ -79,23 +79,25 @@ spec:
                 LLDAP_VERBOSE: false
                 LLDAP_key_file: /data/private_key
     
-    cnpg:
-      main:
-        cluster:
-          singleNode: true
-        mode: standalone #recovery pour restore
-        
-        backups:
-          enabled: true
-          credentials: minio
-          retentionPolicy: "14d"
-          revision: "3"
-        
-        recovery:
-          credentials: minio
-        
-        monitoring:
-          enablePodMonitor: true
+    dependencies:
+      postgresql:
+        operator:
+          pgVersion: 16 # épingle : on reste en 16 pour cette mise à jour
+          cluster:
+            singleNode: true
+          mode: standalone #recovery pour restore
+
+          backups:
+            enabled: true
+            credentials: minio
+            retentionPolicy: "14d"
+            revision: "3"
+
+          recovery:
+            credentials: minio
+
+          monitoring:
+            enablePodMonitor: true
 
     persistence:
       data:
