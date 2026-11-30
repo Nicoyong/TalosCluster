@@ -10,7 +10,7 @@ spec:
   chart:
     spec:
       chart: joplin-server
-      version: 23.1.6
+      version: 24.0.0
       sourceRef:
         kind: HelmRepository
         name: truecharts
@@ -37,7 +37,7 @@ spec:
     global:
       stopAll: false
 
-    # 🔑 S3 UNIQUE (comme Nextcloud)
+    # 🔑 S3 UNIQUE
     credentials:
       minio:
         type: s3
@@ -72,20 +72,20 @@ spec:
                 APP_BASE_URL: https://joplin.${DOMAIN_0}
                 #SIGNUP_ENABLED: "1"
 
-    # 🧠 DATABASE = ALIGNÉ NEXTCLOUD  
-    
-    cnpg:
-      main:
-        cluster:
-          singleNode: true
-        mode: recovery #standalone recovery
-    
-        backups:
-          enabled: true
-          credentials: minio
-        recovery:
-          method: object_store
-          credentials: minio
+    # 🧠 DATABASE (format common-2026 : cnpg -> dependencies.postgresql.operator)
+    dependencies:
+      postgresql:
+        operator:
+          pgVersion: 16   # épingle : on reste en 16 pour cette mise à jour
+          cluster:
+            singleNode: true
+          mode: recovery
+          backups:
+            enabled: true
+            credentials: minio
+          recovery:
+            method: object_store
+            credentials: minio
 
     # 💾 STORAGE + BACKUP (ALIGNÉ NEXTCLOUD)
     persistence:
