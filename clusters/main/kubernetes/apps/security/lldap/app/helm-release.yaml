@@ -15,7 +15,7 @@ spec:
         name: truecharts
         namespace: flux-system
       interval: 15m
-  timeout: 5m
+  timeout: 20m
   maxHistory: 3
   install:
     createNamespace: true
@@ -82,7 +82,6 @@ spec:
     dependencies:
       postgresql:
         operator:
-          pgVersion: 16 # épingle : on reste en 16 pour cette mise à jour
           cluster:
             singleNode: true
           mode: standalone #recovery pour restore
@@ -91,7 +90,7 @@ spec:
             enabled: true
             credentials: minio
             retentionPolicy: "14d"
-            revision: "3"
+            revision: "4" # change avec la version majeure : nouvelle archive -r4
 
           recovery:
             credentials: minio
