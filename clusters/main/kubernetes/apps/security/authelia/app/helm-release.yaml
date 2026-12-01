@@ -9,13 +9,13 @@ spec:
   chart:
     spec:
       chart: authelia
-      version: 34.2.6
+      version: 35.0.0
       sourceRef:
         kind: HelmRepository
         name: truecharts
         namespace: flux-system
       interval: 15m
-  timeout: 5m
+  timeout: 20m
   maxHistory: 3
   install:
     createNamespace: true
@@ -51,24 +51,26 @@ spec:
             certificateIssuer: domain-0-le-prod
         hosts:
           - host: auth.${DOMAIN_0}
-    cnpg:
-      main:
-        cluster:
-          singleNode: true
-        
-        mode: standalone
-        
-        backups:
-          enabled: true
-          credentials: minio
-          retentionPolicy: "14d"
-          revision: "3"
-        
-        recovery:
-          credentials: minio
-        
-        monitoring:
-          enablePodMonitor: true
+    dependencies:
+      postgresql:
+        operator:
+          pgVersion: 16 # épingle : on reste en 16 pour cette mise à jour
+          cluster:
+            singleNode: true
+
+          mode: standalone
+
+          backups:
+            enabled: true
+            credentials: minio
+            retentionPolicy: "14d"
+            revision: "3"
+
+          recovery:
+            credentials: minio
+
+          monitoring:
+            enablePodMonitor: true
 
     persistence:
       config:
