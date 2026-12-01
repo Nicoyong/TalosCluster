@@ -8,7 +8,7 @@ spec:
   chart:
     spec:
       chart: nextcloud
-      version: 49.2.15
+      version: 50.0.2
       sourceRef:
         kind: HelmRepository
         name: truecharts
@@ -53,17 +53,19 @@ spec:
                 pathType: Prefix  
         
 
-    cnpg:
-      main:
-        cluster:
-          singleNode: true
-        mode: standalone #recovery #standalone
-        backups:
-          enabled: true
-          credentials: minio
-        recovery:
-          method: object_store
-          credentials: minio
+    dependencies:
+      postgresql:
+        operator:
+          pgVersion: 16 # épingle : on reste en 16 pour cette mise à jour
+          cluster:
+            singleNode: true
+          mode: standalone #recovery #standalone
+          backups:
+            enabled: true
+            credentials: minio
+          recovery:
+            method: object_store
+            credentials: minio
     persistence:
       config:
         volsync:
