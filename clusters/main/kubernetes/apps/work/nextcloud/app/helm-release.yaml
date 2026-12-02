@@ -52,17 +52,17 @@ spec:
               - path: /
                 pathType: Prefix  
         
-
+ 
     dependencies:
       postgresql:
         operator:
-          pgVersion: 16 # épingle : on reste en 16 pour cette mise à jour
           cluster:
             singleNode: true
           mode: standalone #recovery #standalone
           backups:
             enabled: true
             credentials: minio
+            revision: "1" # change avec la version majeure : nouvelle archive -r1
           recovery:
             method: object_store
             credentials: minio
@@ -90,11 +90,11 @@ spec:
               enabled: true
             src:
               enabled: true
-
+ 
     nextcloud:
       apps:
         - groupfolders
-
+ 
       collabora:
         enabled: true
         password: "${NEXTCLOUD_PASSWORD}"
