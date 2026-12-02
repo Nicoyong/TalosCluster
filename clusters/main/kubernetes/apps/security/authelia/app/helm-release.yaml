@@ -56,21 +56,21 @@ spec:
         operator:
           cluster:
             singleNode: true
-
+ 
           mode: standalone
-
+ 
           backups:
             enabled: true
             credentials: minio
             retentionPolicy: "14d"
-            revision: "3"
-
+            revision: "4" # change avec la version majeure : nouvelle archive -r4
+ 
           recovery:
             credentials: minio
-
+ 
           monitoring:
             enablePodMonitor: true
-
+ 
     persistence:
       config:
         enabled: true
@@ -82,7 +82,7 @@ spec:
               enabled: true
             dest:
               enabled: true
-
+ 
     workload:
       main:
         replicas: 1
@@ -143,3 +143,4 @@ spec:
               - ${DOMAIN_0}
             policy: two_factor
             subject: "group:admin"
+ 
