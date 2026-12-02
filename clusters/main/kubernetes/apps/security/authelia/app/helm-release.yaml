@@ -54,7 +54,6 @@ spec:
     dependencies:
       postgresql:
         operator:
-          pgVersion: 16 # épingle : on reste en 16 pour cette mise à jour
           cluster:
             singleNode: true
 
