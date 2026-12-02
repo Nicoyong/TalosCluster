@@ -37,7 +37,7 @@ spec:
     global:
       stopAll: false
 
-    # 🔑 S3 UNIQUE
+    # 🔑 S3 UNIQUE (comme Nextcloud)
     credentials:
       minio:
         type: s3
@@ -76,13 +76,13 @@ spec:
     dependencies:
       postgresql:
         operator:
-          pgVersion: 16   # épingle : on reste en 16 pour cette mise à jour
           cluster:
             singleNode: true
           mode: recovery
           backups:
             enabled: true
             credentials: minio
+            revision: "1" # change avec la version majeure : nouvelle archive -r1
           recovery:
             method: object_store
             credentials: minio
